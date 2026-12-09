@@ -13,3 +13,18 @@ updates:
     commit-message:
       prefix: fix(deps)
       prefix-development: chore(deps)
+    # Expo, React and React Native move together with the Expo SDK; upgrade them
+    # by hand (npx expo install --fix) instead of one package at a time.
+    ignore:
+      - dependency-name: "expo"
+      - dependency-name: "expo-*"
+      - dependency-name: "react"
+      - dependency-name: "react-native"
+      - dependency-name: "@types/react"
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
+    groups:
+      dev-tools:
+        dependency-type: development
