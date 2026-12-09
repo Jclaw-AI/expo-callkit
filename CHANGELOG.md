@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### 修正 / Fixed
+- サンプルアプリが Android でビルドできなかった問題（SDK 58 の `expo-asset` が入っていた）と、CI の iOS ビルドが古い Xcode で失敗していた問題を修正。ライブラリ本体の変更はありません / Fixed the example app's Android build (SDK 58 `expo-asset` was installed) and the CI iOS build failing on an old Xcode; no library changes
+
 ## [0.1.0] - 2026-12-09
 
 ### 追加 / Added
