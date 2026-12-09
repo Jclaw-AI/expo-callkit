@@ -33,6 +33,7 @@ jobs:
         working-directory: example
         run: |
           npm ci
+          npx expo install --check
           npx tsc --noEmit
           CI=1 npx expo prebuild --clean --no-install
       - name: Tone generator runs
@@ -64,9 +65,13 @@ jobs:
 
   ios:
     needs: js
-    runs-on: macos-15
+    # Expo SDK 57 / React Native 0.86 need a newer Xcode than the macos-15 image default.
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
