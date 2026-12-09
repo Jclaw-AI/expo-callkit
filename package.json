@@ -55,7 +55,7 @@
     "expo": "~57.0.34",
     "globals": "^16.5.0",
     "react": "19.2.3",
-    "react-native": "0.86.3",
+    "react-native": "0.88.1",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.48.0"
   }
