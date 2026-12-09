@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "expo": "~57.0.34",
+    "expo-asset": "~57.0.22",
     "expo-audio": "~57.0.5",
     "expo-dev-client": "~57.0.22",
     "expo-status-bar": "~57.0.1",
@@ -20,7 +21,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.2.10",
-    "typescript": "~5.9.3"
+    "typescript": "~6.0.3"
   },
   "expo": {
     "autolinking": {
