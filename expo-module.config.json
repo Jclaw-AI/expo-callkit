@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["ExpoCallKitModule"],
+    "appDelegateSubscribers": ["ExpoCallKitAppDelegate"]
+  },
+  "android": {
+    "modules": ["expo.modules.callkit.ExpoCallKitModule"]
+  }
+}

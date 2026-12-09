@@ -1,0 +1,10 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@jclaw-ai/expo-callkit": ["../src"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", "../src/assets.d.ts"]
+}

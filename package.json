@@ -1,0 +1,62 @@
+{
+  "name": "@jclaw-ai/expo-callkit",
+  "version": "0.1.0",
+  "description": "CallKit and Android incoming-call module for Expo / React Native: system call UI even when locked, with Japanese-style ringback and busy tones",
+  "main": "build/index.js",
+  "types": "build/index.d.ts",
+  "files": [
+    "build",
+    "src",
+    "ios",
+    "android/build.gradle",
+    "android/src",
+    "plugin",
+    "assets",
+    "scripts/gen-call-tones.py",
+    "app.plugin.js",
+    "expo-module.config.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "clean": "rm -rf build",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "callkit",
+    "pushkit",
+    "voip",
+    "incoming-call",
+    "android",
+    "ios"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jclaw-AI/expo-callkit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Jclaw-AI/expo-callkit/issues"
+  },
+  "homepage": "https://github.com/Jclaw-AI/expo-callkit#readme",
+  "author": "JClawAI",
+  "license": "MIT",
+  "peerDependencies": {
+    "expo": ">=57.0.0",
+    "react": "*",
+    "react-native": "*"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/react": "~19.2.10",
+    "eslint": "^9.39.0",
+    "expo": "~57.0.34",
+    "globals": "^16.5.0",
+    "react": "19.2.3",
+    "react-native": "0.86.3",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.48.0"
+  }
+}

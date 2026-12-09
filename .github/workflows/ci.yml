@@ -1,0 +1,86 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  js:
+    # GitHub-hosted runners only.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+      - name: Example typecheck and prebuild
+        working-directory: example
+        run: |
+          npm ci
+          npx tsc --noEmit
+          CI=1 npx expo prebuild --clean --no-install
+      - name: Tone generator runs
+        run: python3 scripts/gen-call-tones.py "$RUNNER_TEMP/tones" && ls -l "$RUNNER_TEMP/tones"
+
+  android:
+    needs: js
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci && npm run build
+      - name: Build example (debug APK)
+        working-directory: example
+        run: |
+          npm ci
+          CI=1 npx expo prebuild --platform android --clean --no-install
+          cd android && ./gradlew :app:assembleDebug --no-daemon
+
+  ios:
+    needs: js
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && npm run build
+      - name: Build example (Simulator)
+        working-directory: example
+        shell: bash
+        run: |
+          npm ci
+          CI=1 npx expo prebuild --platform ios --clean
+          xcodebuild -workspace ios/CallKitExample.xcworkspace -scheme CallKitExample \
+            -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -n 50

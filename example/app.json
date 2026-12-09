@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "CallKit Example",
+    "slug": "expo-callkit-example",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.example.expocallkit",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "com.example.expocallkit"
+    },
+    "plugins": [
+      [
+        "../app.plugin.js",
+        {
+          "voipPush": true,
+          "apsEnvironment": "development",
+          "includesCallsInRecents": true
+        }
+      ]
+    ]
+  }
+}
