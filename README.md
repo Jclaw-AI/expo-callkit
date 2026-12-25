@@ -183,4 +183,4 @@ Issue や Pull Request を歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md) �
 
 JClawAI は、日本の AI 開発者とアプリ開発者のためのオープンソースコミュニティです。現場で使っているツールを、そのまま公開しています。 → [jclawai.net](https://jclawai.net)
 
-Powered by APIRouter — [apirouter.jp](https://apirouter.jp/register?aff=jclawai-expo-callkit&utm_source=github&utm_medium=readme&utm_campaign=expo-callkit)（JClawAI を運営するチームのサービスです。このライブラリ自体は AI API を使いません）
+Powered by APIRouter — [apirouter.jp](https://apirouter.jp/register?utm_source=github&utm_medium=readme&utm_campaign=expo-callkit)（JClawAI を運営するチームのサービスです。このライブラリ自体は AI API を使いません）

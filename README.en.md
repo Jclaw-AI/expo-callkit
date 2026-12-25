@@ -183,4 +183,4 @@ Questions and chat: [JClawAI community](https://jclawai.net).
 
 JClawAI is an open-source community for AI developers and app builders in Japan. We publish the tools we use in production as they are. → [jclawai.net](https://jclawai.net)
 
-Powered by APIRouter — [apirouter.jp](https://apirouter.jp/register?aff=jclawai-expo-callkit&utm_source=github&utm_medium=readme&utm_campaign=expo-callkit) (run by the team behind JClawAI; this library itself does not use any AI API).
+Powered by APIRouter — [apirouter.jp](https://apirouter.jp/register?utm_source=github&utm_medium=readme&utm_campaign=expo-callkit) (run by the team behind JClawAI; this library itself does not use any AI API).
